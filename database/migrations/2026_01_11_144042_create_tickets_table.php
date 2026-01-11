@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('tickets', function (Blueprint $table) {
+        $table->id();
+        // Relasi ke users (Mahasiswa yang melapor)
+        $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
+        // Relasi ke categories
+        $table->foreignId('category_id')->constrained()->onDelete('cascade');
+        
+        $table->string('title');
+        $table->text('description');
+        $table->string('location');
+        $table->string('image_path')->nullable(); // Untuk bukti foto
+        
+        // Status Workflow (Pending, In Progress, Resolved)
+        $table->enum('status', ['Pending', 'In Progress', 'Resolved'])->default('Pending');
+        
+        $table->timestamps();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tickets');
+    }
+};
